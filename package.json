@@ -1,7 +1,7 @@
 {
   "name": "com.unity.services.cloudsave",
   "displayName": "Cloud Save",
-  "version": "3.2.2",
+  "version": "3.4.0",
   "unity": "2021.3",
   "description": "Build better player experiences with seamless game data stored securely in the cloud.\n\nUse Cloud Save to store your players’ progress and preferences, by doing so you can share this data between all the players’ devices and any game backend services.",
   "dependencies": {
@@ -31,18 +31,18 @@
       "Windows 8 Universal",
       "Windows 10 Universal"
     ],
-    "changelog": "### Fixed\n* Fixed bug with after value when retrieving all files for a player."
+    "changelog": "### Added\n* An optional `RequestTimeout` parameter to `ServiceOptions`, which will be considered when uploading files for a player using the `SaveAsync` methods in the `FilesService`.\n\n### Fixed\n* Fixed bug with after value when retrieving all files for a player."
   },
   "relatedPackages": {
-    "com.unity.services.cloudsave.tests": "3.2.2"
+    "com.unity.services.cloudsave.tests": "3.4.0"
   },
   "upmCi": {
-    "footprint": "f3b14a1898f7154ca40c5044a46934905c5de6e1"
+    "footprint": "b8c61b371ea114e5cde5023a3c57a5987a943d23"
   },
-  "documentationUrl": "https://docs.unity3d.com/Packages/com.unity.services.cloudsave@3.2/manual/index.html",
+  "documentationUrl": "https://docs.unity3d.com/Packages/com.unity.services.cloudsave@3.4/manual/index.html",
   "repository": {
     "url": "https://github.cds.internal.unity3d.com/unity/operate-services-sdk.git",
     "type": "git",
-    "revision": "efa28869c5efe163046885ab97fd879758d24daa"
+    "revision": "909b54c968bbfd434e4d9a9b79dbd774feefa8fd"
   }
 }
