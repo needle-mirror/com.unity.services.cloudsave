@@ -56,49 +56,49 @@ namespace Unity.Services.CloudSave.Internal.Models
         [Preserve]
         [DataMember(Name = "type", IsRequired = true, EmitDefaultValue = true)]
         public string Type{ get; }
-        
+
         /// <summary>
         /// Parameter title of ValidationErrorResponse
         /// </summary>
         [Preserve]
         [DataMember(Name = "title", IsRequired = true, EmitDefaultValue = true)]
         public string Title{ get; }
-        
+
         /// <summary>
         /// Parameter status of ValidationErrorResponse
         /// </summary>
         [Preserve]
         [DataMember(Name = "status", IsRequired = true, EmitDefaultValue = true)]
         public int Status{ get; }
-        
+
         /// <summary>
         /// Parameter code of ValidationErrorResponse
         /// </summary>
         [Preserve]
         [DataMember(Name = "code", IsRequired = true, EmitDefaultValue = true)]
         public int Code{ get; }
-        
+
         /// <summary>
         /// Parameter detail of ValidationErrorResponse
         /// </summary>
         [Preserve]
         [DataMember(Name = "detail", IsRequired = true, EmitDefaultValue = true)]
         public string Detail{ get; }
-        
+
         /// <summary>
         /// Parameter instance of ValidationErrorResponse
         /// </summary>
         [Preserve]
         [DataMember(Name = "instance", EmitDefaultValue = false)]
         public string Instance{ get; }
-        
+
         /// <summary>
         /// Parameter errors of ValidationErrorResponse
         /// </summary>
         [Preserve]
         [DataMember(Name = "errors", IsRequired = true, EmitDefaultValue = true)]
         public List<ValidationErrorBody> Errors{ get; }
-    
+
         /// <summary>
         /// Formats a ValidationErrorResponse into a string of key-value pairs for use as a path parameter.
         /// </summary>
@@ -145,31 +145,31 @@ namespace Unity.Services.CloudSave.Internal.Models
                 var typeStringValue = Type.ToString();
                 dictionary.Add("type", typeStringValue);
             }
-            
+
             if (Title != null)
             {
                 var titleStringValue = Title.ToString();
                 dictionary.Add("title", titleStringValue);
             }
-            
+
             var statusStringValue = Status.ToString();
             dictionary.Add("status", statusStringValue);
-            
+
             var codeStringValue = Code.ToString();
             dictionary.Add("code", codeStringValue);
-            
+
             if (Detail != null)
             {
                 var detailStringValue = Detail.ToString();
                 dictionary.Add("detail", detailStringValue);
             }
-            
+
             if (Instance != null)
             {
                 var instanceStringValue = Instance.ToString();
                 dictionary.Add("instance", instanceStringValue);
             }
-            
+
             return dictionary;
         }
     }

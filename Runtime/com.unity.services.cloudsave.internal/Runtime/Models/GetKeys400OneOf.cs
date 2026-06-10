@@ -51,9 +51,9 @@ namespace Unity.Services.CloudSave.Internal.Models
         {
             { "problems/basic", typeof(BasicErrorResponse) },
             { "problems/validation", typeof(ValidationErrorResponse) },
-            { "BasicErrorResponse", typeof(BasicErrorResponse) }, 
+            { "BasicErrorResponse", typeof(BasicErrorResponse) },
             { "ValidationErrorResponse", typeof(ValidationErrorResponse) }
-            
+
         };
         private static List<Type> PossibleTypes = new List<Type>(){ typeof(BasicErrorResponse) , typeof(ValidationErrorResponse)  };
 
@@ -169,7 +169,7 @@ namespace Unity.Services.CloudSave.Internal.Models
 
         public override bool CanConvert(Type objectType)
         {
-            throw new NotImplementedException();
+            return objectType == typeof(GetKeys400OneOf);
         }
     }
 }

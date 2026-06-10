@@ -53,11 +53,11 @@ namespace Unity.Services.CloudSave.Internal.Models
             { "problems/batch-basic", typeof(BatchBasicErrorResponse) },
             { "problems/batch-validation", typeof(BatchValidationErrorResponse) },
             { "problems/validation", typeof(ValidationErrorResponse) },
-            { "BasicErrorResponse", typeof(BasicErrorResponse) }, 
-            { "BatchBasicErrorResponse", typeof(BatchBasicErrorResponse) }, 
-            { "BatchValidationErrorResponse", typeof(BatchValidationErrorResponse) }, 
+            { "BasicErrorResponse", typeof(BasicErrorResponse) },
+            { "BatchBasicErrorResponse", typeof(BatchBasicErrorResponse) },
+            { "BatchValidationErrorResponse", typeof(BatchValidationErrorResponse) },
             { "ValidationErrorResponse", typeof(ValidationErrorResponse) }
-            
+
         };
         private static List<Type> PossibleTypes = new List<Type>(){ typeof(BasicErrorResponse) , typeof(BatchBasicErrorResponse) , typeof(BatchValidationErrorResponse) , typeof(ValidationErrorResponse)  };
 

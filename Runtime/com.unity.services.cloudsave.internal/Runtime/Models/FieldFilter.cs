@@ -50,14 +50,14 @@ namespace Unity.Services.CloudSave.Internal.Models
         [Preserve]
         [DataMember(Name = "key", IsRequired = true, EmitDefaultValue = true)]
         public string Key{ get; }
-        
+
         /// <summary>
         /// The indexed Cloud Save value
         /// </summary>
         [Preserve][JsonConverter(typeof(JsonObjectConverter))]
         [DataMember(Name = "value", IsRequired = true, EmitDefaultValue = true)]
         public IDeserializable Value{ get; }
-        
+
         /// <summary>
         /// The comparison operator to use for the filter. The specified value is compared to the indexed value (lexicographically for string data, numerically for numerical data) using one of the following operators: * &#x60;EQ&#x60; - Equal * &#x60;NE&#x60; - Not Equal * &#x60;LT&#x60; - Less Than * &#x60;LE&#x60; - Less Than or Equal * &#x60;GT&#x60; - Greater Than * &#x60;GE&#x60; - Greater Than or Equal
         /// </summary>
@@ -65,14 +65,14 @@ namespace Unity.Services.CloudSave.Internal.Models
         [JsonConverter(typeof(StringEnumConverter))]
         [DataMember(Name = "op", IsRequired = true, EmitDefaultValue = true)]
         public OpOptions Op{ get; }
-        
+
         /// <summary>
         /// Whether the field is sorted in ascending order
         /// </summary>
         [Preserve]
         [DataMember(Name = "asc", IsRequired = true, EmitDefaultValue = true)]
         public bool Asc{ get; }
-    
+
         /// <summary>
         /// The comparison operator to use for the filter. The specified value is compared to the indexed value (lexicographically for string data, numerically for numerical data) using one of the following operators: * &#x60;EQ&#x60; - Equal * &#x60;NE&#x60; - Not Equal * &#x60;LT&#x60; - Less Than * &#x60;LE&#x60; - Less Than or Equal * &#x60;GT&#x60; - Greater Than * &#x60;GE&#x60; - Greater Than or Equal
         /// </summary>
@@ -147,13 +147,13 @@ namespace Unity.Services.CloudSave.Internal.Models
                 var keyStringValue = Key.ToString();
                 dictionary.Add("key", keyStringValue);
             }
-            
+
             var opStringValue = Op.ToString();
             dictionary.Add("op", opStringValue);
-            
+
             var ascStringValue = Asc.ToString();
             dictionary.Add("asc", ascStringValue);
-            
+
             return dictionary;
         }
     }

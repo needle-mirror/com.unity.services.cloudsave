@@ -44,7 +44,7 @@ namespace Unity.Services.CloudSave.Internal.Models
         [Preserve]
         [DataMember(Name = "results", EmitDefaultValue = false)]
         public List<QueryIndexResponseResultsInner> Results{ get; }
-    
+
         /// <summary>
         /// Formats a QueryIndexResponse into a string of key-value pairs for use as a path parameter.
         /// </summary>

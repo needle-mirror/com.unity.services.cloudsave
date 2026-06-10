@@ -22,14 +22,14 @@ using Unity.Services.CloudSave.Internal.Http;
 namespace Unity.Services.CloudSave.Internal.Models
 {
     /// <summary>
-    /// Referenced from - https://tools.ietf.org/html/rfc7807#page-3 Consumers MUST use the \&quot;type\&quot; string as the primary identifier for the problem type; the &#39;title&#39; string is advisory and included only for users who are not aware of the semantics of the URI and do not have the ability to discover them (e.g., offline log analysis). Consumers SHOULD NOT automatically dereference the type URI. The \&quot;status\&quot; member, if present, is only advisory; it conveys the HTTP status code used for the convenience of the consumer. Generators MUST use the same status code in the actual HTTP response, to assure that generic HTTP software that does not understand this format still behaves correctly.  See Section 5 for further caveats regarding its use. Consumers can use the status member to determine what the original status code used by the generator was, in cases where it has been changed (e.g., by an intermediary or cache), and when message bodies persist without HTTP information.  Generic HTTP software will still use the HTTP status code. The \&quot;detail\&quot; member, if present, ought to focus on helping the client correct the problem, rather than giving debugging information. 
+    /// Referenced from - https://tools.ietf.org/html/rfc7807#page-3 Consumers MUST use the \&quot;type\&quot; string as the primary identifier for the problem type; the &#39;title&#39; string is advisory and included only for users who are not aware of the semantics of the URI and do not have the ability to discover them (e.g., offline log analysis). Consumers SHOULD NOT automatically dereference the type URI. The \&quot;status\&quot; member, if present, is only advisory; it conveys the HTTP status code used for the convenience of the consumer. Generators MUST use the same status code in the actual HTTP response, to assure that generic HTTP software that does not understand this format still behaves correctly.  See Section 5 for further caveats regarding its use. Consumers can use the status member to determine what the original status code used by the generator was, in cases where it has been changed (e.g., by an intermediary or cache), and when message bodies persist without HTTP information.  Generic HTTP software will still use the HTTP status code. The \&quot;detail\&quot; member, if present, ought to focus on helping the client correct the problem, rather than giving debugging information.
     /// </summary>
     [Preserve]
     [DataContract(Name = "BasicErrorResponse")]
     internal class BasicErrorResponse
     {
         /// <summary>
-        /// Referenced from - https://tools.ietf.org/html/rfc7807#page-3 Consumers MUST use the \&quot;type\&quot; string as the primary identifier for the problem type; the &#39;title&#39; string is advisory and included only for users who are not aware of the semantics of the URI and do not have the ability to discover them (e.g., offline log analysis). Consumers SHOULD NOT automatically dereference the type URI. The \&quot;status\&quot; member, if present, is only advisory; it conveys the HTTP status code used for the convenience of the consumer. Generators MUST use the same status code in the actual HTTP response, to assure that generic HTTP software that does not understand this format still behaves correctly.  See Section 5 for further caveats regarding its use. Consumers can use the status member to determine what the original status code used by the generator was, in cases where it has been changed (e.g., by an intermediary or cache), and when message bodies persist without HTTP information.  Generic HTTP software will still use the HTTP status code. The \&quot;detail\&quot; member, if present, ought to focus on helping the client correct the problem, rather than giving debugging information. 
+        /// Referenced from - https://tools.ietf.org/html/rfc7807#page-3 Consumers MUST use the \&quot;type\&quot; string as the primary identifier for the problem type; the &#39;title&#39; string is advisory and included only for users who are not aware of the semantics of the URI and do not have the ability to discover them (e.g., offline log analysis). Consumers SHOULD NOT automatically dereference the type URI. The \&quot;status\&quot; member, if present, is only advisory; it conveys the HTTP status code used for the convenience of the consumer. Generators MUST use the same status code in the actual HTTP response, to assure that generic HTTP software that does not understand this format still behaves correctly.  See Section 5 for further caveats regarding its use. Consumers can use the status member to determine what the original status code used by the generator was, in cases where it has been changed (e.g., by an intermediary or cache), and when message bodies persist without HTTP information.  Generic HTTP software will still use the HTTP status code. The \&quot;detail\&quot; member, if present, ought to focus on helping the client correct the problem, rather than giving debugging information.
         /// </summary>
         /// <param name="type">A URI reference [RFC3986] that identifies the problem type. This specification encourages that, when dereferenced, it provide human-readable documentation for the problem type (e.g., using HTML [W3C.REC-html5-20141028]). When this member is not present, its value is assumed to be \&quot;about:blank\&quot;.</param>
         /// <param name="title">A short, human-readable summary of the problem type. It SHOULD NOT change from occurrence to occurrence of the problem, except for purposes of localization (e.g., using proactive content negotiation; see [RFC7231], Section 3.4).</param>
@@ -56,49 +56,49 @@ namespace Unity.Services.CloudSave.Internal.Models
         [Preserve]
         [DataMember(Name = "type", IsRequired = true, EmitDefaultValue = true)]
         public string Type{ get; }
-        
+
         /// <summary>
         /// A short, human-readable summary of the problem type. It SHOULD NOT change from occurrence to occurrence of the problem, except for purposes of localization (e.g., using proactive content negotiation; see [RFC7231], Section 3.4).
         /// </summary>
         [Preserve]
         [DataMember(Name = "title", EmitDefaultValue = false)]
         public string Title{ get; }
-        
+
         /// <summary>
         /// The HTTP status code ([RFC7231], Section 6) generated by the origin server for this occurrence of the problem.
         /// </summary>
         [Preserve]
         [DataMember(Name = "status", EmitDefaultValue = false)]
         public int Status{ get; }
-        
+
         /// <summary>
         /// Service specific error code
         /// </summary>
         [Preserve]
         [DataMember(Name = "code", EmitDefaultValue = false)]
         public int Code{ get; }
-        
+
         /// <summary>
         /// A human-readable explanation specific to this occurrence of the problem.
         /// </summary>
         [Preserve]
         [DataMember(Name = "detail", EmitDefaultValue = false)]
         public string Detail{ get; }
-        
+
         /// <summary>
         /// A URI reference that identifies the specific occurrence of the problem. It may or may not yield further information if dereferenced.
         /// </summary>
         [Preserve]
         [DataMember(Name = "instance", EmitDefaultValue = false)]
         public string Instance{ get; }
-        
+
         /// <summary>
         /// Machine readable service specific errors.
         /// </summary>
         [Preserve]
         [DataMember(Name = "details", EmitDefaultValue = false)]
         public List<IDeserializable> Details{ get; }
-    
+
         /// <summary>
         /// Formats a BasicErrorResponse into a string of key-value pairs for use as a path parameter.
         /// </summary>
@@ -145,37 +145,37 @@ namespace Unity.Services.CloudSave.Internal.Models
                 var typeStringValue = Type.ToString();
                 dictionary.Add("type", typeStringValue);
             }
-            
+
             if (Title != null)
             {
                 var titleStringValue = Title.ToString();
                 dictionary.Add("title", titleStringValue);
             }
-            
+
             var statusStringValue = Status.ToString();
             dictionary.Add("status", statusStringValue);
-            
+
             var codeStringValue = Code.ToString();
             dictionary.Add("code", codeStringValue);
-            
+
             if (Detail != null)
             {
                 var detailStringValue = Detail.ToString();
                 dictionary.Add("detail", detailStringValue);
             }
-            
+
             if (Instance != null)
             {
                 var instanceStringValue = Instance.ToString();
                 dictionary.Add("instance", instanceStringValue);
             }
-            
+
             if (Details != null)
             {
                 var detailsStringValue = Details.ToString();
                 dictionary.Add("details", detailsStringValue);
             }
-            
+
             return dictionary;
         }
     }

@@ -44,7 +44,7 @@ namespace Unity.Services.CloudSave.Internal.Models
         [Preserve]
         [DataMember(Name = "data", EmitDefaultValue = false)]
         public List<SetItemBody> Data{ get; }
-    
+
         /// <summary>
         /// Formats a SetItemBatchBody into a string of key-value pairs for use as a path parameter.
         /// </summary>

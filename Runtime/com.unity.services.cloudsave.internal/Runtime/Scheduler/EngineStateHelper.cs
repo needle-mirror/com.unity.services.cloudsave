@@ -43,6 +43,6 @@ namespace Unity.Services.CloudSave.Internal.Scheduler
                 IsPlaying = true;
             }
         }
-#endif   
+#endif
     }
 }

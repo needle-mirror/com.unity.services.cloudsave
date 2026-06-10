@@ -4,6 +4,13 @@ All notable changes to this package will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## [3.4.1] - 2026-06-10
+### Changed
+* Updated the minimum supported Editor version to 2022.3.
+
+### Fixed
+* Fixed the generated `*OneOfJsonConverter` types throwing `NotImplementedException` from `CanConvert`. This could break unrelated Newtonsoft serialization when the converters were discovered through a global converter list (e.g. via reflection-based converter scanning).
+
 ## [3.4.0] - 2025-11-20
 ### Added
 * An optional `RequestTimeout` parameter to `ServiceOptions`, which will be considered when uploading files for a player using the `SaveAsync` methods in the `FilesService`.

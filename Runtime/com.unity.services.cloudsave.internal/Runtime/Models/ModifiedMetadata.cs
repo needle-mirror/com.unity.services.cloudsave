@@ -44,7 +44,7 @@ namespace Unity.Services.CloudSave.Internal.Models
         [Preserve]
         [DataMember(Name = "date", IsRequired = true, EmitDefaultValue = true)]
         public DateTime? Date{ get; }
-    
+
         /// <summary>
         /// Formats a ModifiedMetadata into a string of key-value pairs for use as a path parameter.
         /// </summary>
@@ -73,7 +73,7 @@ namespace Unity.Services.CloudSave.Internal.Models
                 var dateStringValue = Date.ToString();
                 dictionary.Add("date", dateStringValue);
             }
-            
+
             return dictionary;
         }
     }

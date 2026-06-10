@@ -44,7 +44,7 @@ namespace Unity.Services.CloudSave.Internal.Models
         [Preserve]
         [DataMember(Name = "isProvisioned", IsRequired = true, EmitDefaultValue = true)]
         public bool IsProvisioned{ get; }
-    
+
         /// <summary>
         /// Formats a InlineResponse200 into a string of key-value pairs for use as a path parameter.
         /// </summary>
@@ -67,7 +67,7 @@ namespace Unity.Services.CloudSave.Internal.Models
 
             var isProvisionedStringValue = IsProvisioned.ToString();
             dictionary.Add("isProvisioned", isProvisionedStringValue);
-            
+
             return dictionary;
         }
     }

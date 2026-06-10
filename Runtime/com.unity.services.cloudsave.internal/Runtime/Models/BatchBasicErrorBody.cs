@@ -46,14 +46,14 @@ namespace Unity.Services.CloudSave.Internal.Models
         [Preserve]
         [DataMember(Name = "messages", IsRequired = true, EmitDefaultValue = true)]
         public List<string> Messages{ get; }
-        
+
         /// <summary>
         /// Parameter key of BatchBasicErrorBody
         /// </summary>
         [Preserve]
         [DataMember(Name = "key", IsRequired = true, EmitDefaultValue = true)]
         public string Key{ get; }
-    
+
         /// <summary>
         /// Formats a BatchBasicErrorBody into a string of key-value pairs for use as a path parameter.
         /// </summary>
@@ -86,13 +86,13 @@ namespace Unity.Services.CloudSave.Internal.Models
                 var messagesStringValue = Messages.ToString();
                 dictionary.Add("messages", messagesStringValue);
             }
-            
+
             if (Key != null)
             {
                 var keyStringValue = Key.ToString();
                 dictionary.Add("key", keyStringValue);
             }
-            
+
             return dictionary;
         }
     }

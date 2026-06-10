@@ -44,7 +44,7 @@ namespace Unity.Services.CloudSave.Internal.Models
         [Preserve]
         [DataMember(Name = "writeLock", IsRequired = true, EmitDefaultValue = true)]
         public string WriteLock{ get; }
-    
+
         /// <summary>
         /// Formats a SetItemResponse into a string of key-value pairs for use as a path parameter.
         /// </summary>
@@ -73,7 +73,7 @@ namespace Unity.Services.CloudSave.Internal.Models
                 var writeLockStringValue = WriteLock.ToString();
                 dictionary.Add("writeLock", writeLockStringValue);
             }
-            
+
             return dictionary;
         }
     }

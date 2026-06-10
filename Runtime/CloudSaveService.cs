@@ -1,5 +1,6 @@
 using Unity.Services.CloudSave.Internal;
 using Unity.Services.Core;
+using UnityEngine;
 
 namespace Unity.Services.CloudSave
 {
@@ -29,6 +30,16 @@ namespace Unity.Services.CloudSave
                 return instance;
             }
         }
+
+        #if UNITY_EDITOR
+
+        [RuntimeInitializeOnLoadMethod]
+        private static void ResetStaticsOnLoad()
+        {
+            instance = null;
+        }
+
+        #endif
     }
 
     /// <summary>

@@ -44,7 +44,7 @@ namespace Unity.Services.CloudSave.Internal.Models
         [Preserve]
         [DataMember(Name = "next", IsRequired = true, EmitDefaultValue = true)]
         public string Next{ get; }
-    
+
         /// <summary>
         /// Formats a GetItemsResponseLinks into a string of key-value pairs for use as a path parameter.
         /// </summary>
@@ -73,7 +73,7 @@ namespace Unity.Services.CloudSave.Internal.Models
                 var nextStringValue = Next.ToString();
                 dictionary.Add("next", nextStringValue);
             }
-            
+
             return dictionary;
         }
     }

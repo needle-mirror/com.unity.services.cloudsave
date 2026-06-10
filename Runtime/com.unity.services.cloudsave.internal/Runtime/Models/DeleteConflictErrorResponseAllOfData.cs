@@ -48,21 +48,21 @@ namespace Unity.Services.CloudSave.Internal.Models
         [Preserve]
         [DataMember(Name = "key", EmitDefaultValue = false)]
         public string Key{ get; }
-        
+
         /// <summary>
         /// Parameter attemptedWriteLock of DeleteConflictErrorResponseAllOfData
         /// </summary>
         [Preserve]
         [DataMember(Name = "attemptedWriteLock", EmitDefaultValue = false)]
         public string AttemptedWriteLock{ get; }
-        
+
         /// <summary>
         /// Parameter existingWriteLock of DeleteConflictErrorResponseAllOfData
         /// </summary>
         [Preserve]
         [DataMember(Name = "existingWriteLock", EmitDefaultValue = false)]
         public string ExistingWriteLock{ get; }
-    
+
         /// <summary>
         /// Formats a DeleteConflictErrorResponseAllOfData into a string of key-value pairs for use as a path parameter.
         /// </summary>
@@ -99,19 +99,19 @@ namespace Unity.Services.CloudSave.Internal.Models
                 var keyStringValue = Key.ToString();
                 dictionary.Add("key", keyStringValue);
             }
-            
+
             if (AttemptedWriteLock != null)
             {
                 var attemptedWriteLockStringValue = AttemptedWriteLock.ToString();
                 dictionary.Add("attemptedWriteLock", attemptedWriteLockStringValue);
             }
-            
+
             if (ExistingWriteLock != null)
             {
                 var existingWriteLockStringValue = ExistingWriteLock.ToString();
                 dictionary.Add("existingWriteLock", existingWriteLockStringValue);
             }
-            
+
             return dictionary;
         }
     }

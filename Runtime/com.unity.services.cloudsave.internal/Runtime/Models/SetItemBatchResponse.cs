@@ -44,7 +44,7 @@ namespace Unity.Services.CloudSave.Internal.Models
         [Preserve]
         [DataMember(Name = "results", EmitDefaultValue = false)]
         public List<SetItemBatchResponseResultsInner> Results{ get; }
-    
+
         /// <summary>
         /// Formats a SetItemBatchResponse into a string of key-value pairs for use as a path parameter.
         /// </summary>

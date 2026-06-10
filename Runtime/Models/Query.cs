@@ -46,7 +46,7 @@ namespace Unity.Services.CloudSave.Models
             Limit = limit;
             SampleSize = sampleSize;
         }
-        
+
         /// <summary>
         /// Parameter fields of Query
         /// </summary>

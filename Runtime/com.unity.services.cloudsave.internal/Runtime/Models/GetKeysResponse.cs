@@ -46,14 +46,14 @@ namespace Unity.Services.CloudSave.Internal.Models
         [Preserve]
         [DataMember(Name = "results", IsRequired = true, EmitDefaultValue = true)]
         public List<KeyMetadata> Results{ get; }
-        
+
         /// <summary>
         /// Parameter links of GetKeysResponse
         /// </summary>
         [Preserve]
         [DataMember(Name = "links", IsRequired = true, EmitDefaultValue = true)]
         public GetItemsResponseLinks Links{ get; }
-    
+
         /// <summary>
         /// Formats a GetKeysResponse into a string of key-value pairs for use as a path parameter.
         /// </summary>

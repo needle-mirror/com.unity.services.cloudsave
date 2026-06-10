@@ -28,7 +28,7 @@ namespace Unity.Services.CloudSave.Internal.Http
     {
 
         /// <summary>Default Constructor.</summary>
-        
+
         public HttpClient()
         {
         }

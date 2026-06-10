@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 using Unity.Services.Authentication.Internal;
 
 [assembly: InternalsVisibleTo("Unity.Services.CloudSave.Tests")]

@@ -52,35 +52,35 @@ namespace Unity.Services.CloudSave.Internal.Models
         [Preserve]
         [DataMember(Name = "key", IsRequired = true, EmitDefaultValue = true)]
         public string Key{ get; }
-        
+
         /// <summary>
         /// Any JSON serializable structure with a maximum size of 5 MB.
         /// </summary>
         [Preserve][JsonConverter(typeof(JsonObjectConverter))]
         [DataMember(Name = "value", IsRequired = true, EmitDefaultValue = true)]
         public IDeserializable Value{ get; }
-        
+
         /// <summary>
         /// Enforces conflict checking when updating an existing data item. This field should be omitted when creating a new data item. When updating an existing item, omitting this field ignores write conflicts. When present, an error response will be returned if the writeLock in the request does not match the stored writeLock.
         /// </summary>
         [Preserve]
         [DataMember(Name = "writeLock", IsRequired = true, EmitDefaultValue = true)]
         public string WriteLock{ get; }
-        
+
         /// <summary>
         /// Parameter modified of Item
         /// </summary>
         [Preserve]
         [DataMember(Name = "modified", IsRequired = true, EmitDefaultValue = true)]
         public ModifiedMetadata Modified{ get; }
-        
+
         /// <summary>
         /// Parameter created of Item
         /// </summary>
         [Preserve]
         [DataMember(Name = "created", IsRequired = true, EmitDefaultValue = true)]
         public ModifiedMetadata Created{ get; }
-    
+
         /// <summary>
         /// Formats a Item into a string of key-value pairs for use as a path parameter.
         /// </summary>
@@ -125,13 +125,13 @@ namespace Unity.Services.CloudSave.Internal.Models
                 var keyStringValue = Key.ToString();
                 dictionary.Add("key", keyStringValue);
             }
-            
+
             if (WriteLock != null)
             {
                 var writeLockStringValue = WriteLock.ToString();
                 dictionary.Add("writeLock", writeLockStringValue);
             }
-            
+
             return dictionary;
         }
     }
