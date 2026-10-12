@@ -28,6 +28,23 @@ namespace Unity.Services.CloudSave
         {
             Details = details;
         }
+
+        // Generated request constructors reject a null or empty path parameter before any request is sent.
+        internal static bool IsRejectedRequestArgument(Exception exception)
+        {
+            return exception is ArgumentException argumentException && !string.IsNullOrEmpty(argumentException.ParamName);
+        }
+
+        internal static CloudSaveValidationException FromRejectedRequestArgument(ArgumentException exception)
+        {
+            return new CloudSaveValidationException(CloudSaveExceptionReason.InvalidArgument, 1004,
+                "There was a validation error. Check 'Details' for more information.",
+                new List<CloudSaveValidationErrorDetail>
+                {
+                    new CloudSaveValidationErrorDetail(exception.ParamName,
+                        new List<string> { $"{exception.ParamName} must not be null, empty, \".\" or \"..\"." })
+                }, exception);
+        }
     }
 
     /// <summary>

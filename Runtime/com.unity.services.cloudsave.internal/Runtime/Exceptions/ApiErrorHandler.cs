@@ -39,6 +39,8 @@ namespace Unity.Services.CloudSave.Internal
                 HttpException<DeleteConflictErrorResponse> e => HandleDeleteConflictResponseException(e),
                 HttpException e => HandleHttpException(e),
                 CloudSaveException e => e,
+                ArgumentException e when CloudSaveValidationException.IsRejectedRequestArgument(e)
+                    => CloudSaveValidationException.FromRejectedRequestArgument(e),
                 _ => HandleException(exception)
             };
         }

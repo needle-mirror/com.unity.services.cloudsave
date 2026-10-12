@@ -300,11 +300,26 @@ namespace Unity.Services.CloudSave.Internal.Files
         [Preserve]
         public DeleteFileRequest(string key, string projectId, string playerId, string writeLock = default(string))
         {
+            if (string.IsNullOrEmpty(key) || key == "." || key == "..")
+            {
+                throw new ArgumentException("key must not be null, empty, \".\" or \"..\".", nameof(key));
+            }
             Key = key;
+            key = Uri.EscapeDataString(key);
 
+            if (string.IsNullOrEmpty(projectId) || projectId == "." || projectId == "..")
+            {
+                throw new ArgumentException("projectId must not be null, empty, \".\" or \"..\".", nameof(projectId));
+            }
             ProjectId = projectId;
+            projectId = Uri.EscapeDataString(projectId);
 
+            if (string.IsNullOrEmpty(playerId) || playerId == "." || playerId == "..")
+            {
+                throw new ArgumentException("playerId must not be null, empty, \".\" or \"..\".", nameof(playerId));
+            }
             PlayerId = playerId;
+            playerId = Uri.EscapeDataString(playerId);
 
             WriteLock = writeLock;
             PathAndQueryParams = $"/v1/files/projects/{projectId}/players/{playerId}/items/{key}";
@@ -425,11 +440,26 @@ namespace Unity.Services.CloudSave.Internal.Files
         [Preserve]
         public GetDownloadUrlRequest(string key, string projectId, string playerId)
         {
+            if (string.IsNullOrEmpty(key) || key == "." || key == "..")
+            {
+                throw new ArgumentException("key must not be null, empty, \".\" or \"..\".", nameof(key));
+            }
             Key = key;
+            key = Uri.EscapeDataString(key);
 
+            if (string.IsNullOrEmpty(projectId) || projectId == "." || projectId == "..")
+            {
+                throw new ArgumentException("projectId must not be null, empty, \".\" or \"..\".", nameof(projectId));
+            }
             ProjectId = projectId;
+            projectId = Uri.EscapeDataString(projectId);
 
+            if (string.IsNullOrEmpty(playerId) || playerId == "." || playerId == "..")
+            {
+                throw new ArgumentException("playerId must not be null, empty, \".\" or \"..\".", nameof(playerId));
+            }
             PlayerId = playerId;
+            playerId = Uri.EscapeDataString(playerId);
 
             PathAndQueryParams = $"/v1/files/projects/{projectId}/players/{playerId}/items/{key}";
 
@@ -541,11 +571,26 @@ namespace Unity.Services.CloudSave.Internal.Files
         [Preserve]
         public GetFileMetadataRequest(string projectId, string playerId, string key)
         {
+            if (string.IsNullOrEmpty(projectId) || projectId == "." || projectId == "..")
+            {
+                throw new ArgumentException("projectId must not be null, empty, \".\" or \"..\".", nameof(projectId));
+            }
             ProjectId = projectId;
+            projectId = Uri.EscapeDataString(projectId);
 
+            if (string.IsNullOrEmpty(playerId) || playerId == "." || playerId == "..")
+            {
+                throw new ArgumentException("playerId must not be null, empty, \".\" or \"..\".", nameof(playerId));
+            }
             PlayerId = playerId;
+            playerId = Uri.EscapeDataString(playerId);
 
+            if (string.IsNullOrEmpty(key) || key == "." || key == "..")
+            {
+                throw new ArgumentException("key must not be null, empty, \".\" or \"..\".", nameof(key));
+            }
             Key = key;
+            key = Uri.EscapeDataString(key);
 
             PathAndQueryParams = $"/v1/files/projects/{projectId}/players/{playerId}/items/{key}/metadata";
 
@@ -661,11 +706,26 @@ namespace Unity.Services.CloudSave.Internal.Files
         [Preserve]
         public GetUploadUrlRequest(string key, string projectId, string playerId, Unity.Services.CloudSave.Internal.Models.FileDetails fileDetails = default(Unity.Services.CloudSave.Internal.Models.FileDetails))
         {
+            if (string.IsNullOrEmpty(key) || key == "." || key == "..")
+            {
+                throw new ArgumentException("key must not be null, empty, \".\" or \"..\".", nameof(key));
+            }
             Key = key;
+            key = Uri.EscapeDataString(key);
 
+            if (string.IsNullOrEmpty(projectId) || projectId == "." || projectId == "..")
+            {
+                throw new ArgumentException("projectId must not be null, empty, \".\" or \"..\".", nameof(projectId));
+            }
             ProjectId = projectId;
+            projectId = Uri.EscapeDataString(projectId);
 
+            if (string.IsNullOrEmpty(playerId) || playerId == "." || playerId == "..")
+            {
+                throw new ArgumentException("playerId must not be null, empty, \".\" or \"..\".", nameof(playerId));
+            }
             PlayerId = playerId;
+            playerId = Uri.EscapeDataString(playerId);
 
             FileDetails = fileDetails;
             PathAndQueryParams = $"/v1/files/projects/{projectId}/players/{playerId}/items/{key}";
@@ -787,9 +847,19 @@ namespace Unity.Services.CloudSave.Internal.Files
         [Preserve]
         public ListFilesRequest(string projectId, string playerId, string after = default(string))
         {
+            if (string.IsNullOrEmpty(projectId) || projectId == "." || projectId == "..")
+            {
+                throw new ArgumentException("projectId must not be null, empty, \".\" or \"..\".", nameof(projectId));
+            }
             ProjectId = projectId;
+            projectId = Uri.EscapeDataString(projectId);
 
+            if (string.IsNullOrEmpty(playerId) || playerId == "." || playerId == "..")
+            {
+                throw new ArgumentException("playerId must not be null, empty, \".\" or \"..\".", nameof(playerId));
+            }
             PlayerId = playerId;
+            playerId = Uri.EscapeDataString(playerId);
 
             After = after;
             PathAndQueryParams = $"/v1/files/projects/{projectId}/players/{playerId}/items";

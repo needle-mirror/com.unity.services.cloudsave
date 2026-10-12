@@ -4,6 +4,11 @@ All notable changes to this package will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## [3.4.2] - 2026-10-12
+### Fixed
+* Fixed `CloudSaveService.Instance.Data.Player.DeleteAsync` with a `null`, empty, `.` or `..` key deleting all of the player's data in that access class (default or public). The call now throws a `CloudSaveValidationException` (`InvalidArgument`) without sending a request.
+* Keys and IDs are now URL-escaped in request paths, so a key containing reserved characters such as `/`, `?` or `#` is sent as a single path segment and rejected by the service instead of reaching a different endpoint.
+
 ## [3.4.1] - 2026-06-10
 ### Changed
 * Updated the minimum supported Editor version to 2022.3.

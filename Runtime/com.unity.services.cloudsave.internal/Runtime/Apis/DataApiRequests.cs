@@ -301,11 +301,26 @@ namespace Unity.Services.CloudSave.Internal.Data
         [Preserve]
         public DeleteCustomItemRequest(string key, string projectId, string customId, string writeLock = default(string))
         {
+            if (string.IsNullOrEmpty(key) || key == "." || key == "..")
+            {
+                throw new ArgumentException("key must not be null, empty, \".\" or \"..\".", nameof(key));
+            }
             Key = key;
+            key = Uri.EscapeDataString(key);
 
+            if (string.IsNullOrEmpty(projectId) || projectId == "." || projectId == "..")
+            {
+                throw new ArgumentException("projectId must not be null, empty, \".\" or \"..\".", nameof(projectId));
+            }
             ProjectId = projectId;
+            projectId = Uri.EscapeDataString(projectId);
 
+            if (string.IsNullOrEmpty(customId) || customId == "." || customId == "..")
+            {
+                throw new ArgumentException("customId must not be null, empty, \".\" or \"..\".", nameof(customId));
+            }
             CustomId = customId;
+            customId = Uri.EscapeDataString(customId);
 
             WriteLock = writeLock;
             PathAndQueryParams = $"/v1/data/projects/{projectId}/custom/{customId}/items/{key}";
@@ -422,9 +437,19 @@ namespace Unity.Services.CloudSave.Internal.Data
         [Preserve]
         public DeleteCustomItemsRequest(string projectId, string customId)
         {
+            if (string.IsNullOrEmpty(projectId) || projectId == "." || projectId == "..")
+            {
+                throw new ArgumentException("projectId must not be null, empty, \".\" or \"..\".", nameof(projectId));
+            }
             ProjectId = projectId;
+            projectId = Uri.EscapeDataString(projectId);
 
+            if (string.IsNullOrEmpty(customId) || customId == "." || customId == "..")
+            {
+                throw new ArgumentException("customId must not be null, empty, \".\" or \"..\".", nameof(customId));
+            }
             CustomId = customId;
+            customId = Uri.EscapeDataString(customId);
 
             PathAndQueryParams = $"/v1/data/projects/{projectId}/custom/{customId}/items";
 
@@ -539,11 +564,26 @@ namespace Unity.Services.CloudSave.Internal.Data
         [Preserve]
         public DeleteItemRequest(string key, string projectId, string playerId, string writeLock = default(string))
         {
+            if (string.IsNullOrEmpty(key) || key == "." || key == "..")
+            {
+                throw new ArgumentException("key must not be null, empty, \".\" or \"..\".", nameof(key));
+            }
             Key = key;
+            key = Uri.EscapeDataString(key);
 
+            if (string.IsNullOrEmpty(projectId) || projectId == "." || projectId == "..")
+            {
+                throw new ArgumentException("projectId must not be null, empty, \".\" or \"..\".", nameof(projectId));
+            }
             ProjectId = projectId;
+            projectId = Uri.EscapeDataString(projectId);
 
+            if (string.IsNullOrEmpty(playerId) || playerId == "." || playerId == "..")
+            {
+                throw new ArgumentException("playerId must not be null, empty, \".\" or \"..\".", nameof(playerId));
+            }
             PlayerId = playerId;
+            playerId = Uri.EscapeDataString(playerId);
 
             WriteLock = writeLock;
             PathAndQueryParams = $"/v1/data/projects/{projectId}/players/{playerId}/items/{key}";
@@ -660,9 +700,19 @@ namespace Unity.Services.CloudSave.Internal.Data
         [Preserve]
         public DeleteItemsRequest(string projectId, string playerId)
         {
+            if (string.IsNullOrEmpty(projectId) || projectId == "." || projectId == "..")
+            {
+                throw new ArgumentException("projectId must not be null, empty, \".\" or \"..\".", nameof(projectId));
+            }
             ProjectId = projectId;
+            projectId = Uri.EscapeDataString(projectId);
 
+            if (string.IsNullOrEmpty(playerId) || playerId == "." || playerId == "..")
+            {
+                throw new ArgumentException("playerId must not be null, empty, \".\" or \"..\".", nameof(playerId));
+            }
             PlayerId = playerId;
+            playerId = Uri.EscapeDataString(playerId);
 
             PathAndQueryParams = $"/v1/data/projects/{projectId}/players/{playerId}/items";
 
@@ -777,11 +827,26 @@ namespace Unity.Services.CloudSave.Internal.Data
         [Preserve]
         public DeletePrivateCustomItemRequest(string key, string projectId, string customId, string writeLock = default(string))
         {
+            if (string.IsNullOrEmpty(key) || key == "." || key == "..")
+            {
+                throw new ArgumentException("key must not be null, empty, \".\" or \"..\".", nameof(key));
+            }
             Key = key;
+            key = Uri.EscapeDataString(key);
 
+            if (string.IsNullOrEmpty(projectId) || projectId == "." || projectId == "..")
+            {
+                throw new ArgumentException("projectId must not be null, empty, \".\" or \"..\".", nameof(projectId));
+            }
             ProjectId = projectId;
+            projectId = Uri.EscapeDataString(projectId);
 
+            if (string.IsNullOrEmpty(customId) || customId == "." || customId == "..")
+            {
+                throw new ArgumentException("customId must not be null, empty, \".\" or \"..\".", nameof(customId));
+            }
             CustomId = customId;
+            customId = Uri.EscapeDataString(customId);
 
             WriteLock = writeLock;
             PathAndQueryParams = $"/v1/data/projects/{projectId}/custom/{customId}/private/items/{key}";
@@ -898,9 +963,19 @@ namespace Unity.Services.CloudSave.Internal.Data
         [Preserve]
         public DeletePrivateCustomItemsRequest(string projectId, string customId)
         {
+            if (string.IsNullOrEmpty(projectId) || projectId == "." || projectId == "..")
+            {
+                throw new ArgumentException("projectId must not be null, empty, \".\" or \"..\".", nameof(projectId));
+            }
             ProjectId = projectId;
+            projectId = Uri.EscapeDataString(projectId);
 
+            if (string.IsNullOrEmpty(customId) || customId == "." || customId == "..")
+            {
+                throw new ArgumentException("customId must not be null, empty, \".\" or \"..\".", nameof(customId));
+            }
             CustomId = customId;
+            customId = Uri.EscapeDataString(customId);
 
             PathAndQueryParams = $"/v1/data/projects/{projectId}/custom/{customId}/private/items";
 
@@ -1015,11 +1090,26 @@ namespace Unity.Services.CloudSave.Internal.Data
         [Preserve]
         public DeleteProtectedItemRequest(string key, string projectId, string playerId, string writeLock = default(string))
         {
+            if (string.IsNullOrEmpty(key) || key == "." || key == "..")
+            {
+                throw new ArgumentException("key must not be null, empty, \".\" or \"..\".", nameof(key));
+            }
             Key = key;
+            key = Uri.EscapeDataString(key);
 
+            if (string.IsNullOrEmpty(projectId) || projectId == "." || projectId == "..")
+            {
+                throw new ArgumentException("projectId must not be null, empty, \".\" or \"..\".", nameof(projectId));
+            }
             ProjectId = projectId;
+            projectId = Uri.EscapeDataString(projectId);
 
+            if (string.IsNullOrEmpty(playerId) || playerId == "." || playerId == "..")
+            {
+                throw new ArgumentException("playerId must not be null, empty, \".\" or \"..\".", nameof(playerId));
+            }
             PlayerId = playerId;
+            playerId = Uri.EscapeDataString(playerId);
 
             WriteLock = writeLock;
             PathAndQueryParams = $"/v1/data/projects/{projectId}/players/{playerId}/protected/items/{key}";
@@ -1136,9 +1226,19 @@ namespace Unity.Services.CloudSave.Internal.Data
         [Preserve]
         public DeleteProtectedItemsRequest(string projectId, string playerId)
         {
+            if (string.IsNullOrEmpty(projectId) || projectId == "." || projectId == "..")
+            {
+                throw new ArgumentException("projectId must not be null, empty, \".\" or \"..\".", nameof(projectId));
+            }
             ProjectId = projectId;
+            projectId = Uri.EscapeDataString(projectId);
 
+            if (string.IsNullOrEmpty(playerId) || playerId == "." || playerId == "..")
+            {
+                throw new ArgumentException("playerId must not be null, empty, \".\" or \"..\".", nameof(playerId));
+            }
             PlayerId = playerId;
+            playerId = Uri.EscapeDataString(playerId);
 
             PathAndQueryParams = $"/v1/data/projects/{projectId}/players/{playerId}/protected/items";
 
@@ -1253,11 +1353,26 @@ namespace Unity.Services.CloudSave.Internal.Data
         [Preserve]
         public DeletePublicItemRequest(string key, string projectId, string playerId, string writeLock = default(string))
         {
+            if (string.IsNullOrEmpty(key) || key == "." || key == "..")
+            {
+                throw new ArgumentException("key must not be null, empty, \".\" or \"..\".", nameof(key));
+            }
             Key = key;
+            key = Uri.EscapeDataString(key);
 
+            if (string.IsNullOrEmpty(projectId) || projectId == "." || projectId == "..")
+            {
+                throw new ArgumentException("projectId must not be null, empty, \".\" or \"..\".", nameof(projectId));
+            }
             ProjectId = projectId;
+            projectId = Uri.EscapeDataString(projectId);
 
+            if (string.IsNullOrEmpty(playerId) || playerId == "." || playerId == "..")
+            {
+                throw new ArgumentException("playerId must not be null, empty, \".\" or \"..\".", nameof(playerId));
+            }
             PlayerId = playerId;
+            playerId = Uri.EscapeDataString(playerId);
 
             WriteLock = writeLock;
             PathAndQueryParams = $"/v1/data/projects/{projectId}/players/{playerId}/public/items/{key}";
@@ -1374,9 +1489,19 @@ namespace Unity.Services.CloudSave.Internal.Data
         [Preserve]
         public DeletePublicItemsRequest(string projectId, string playerId)
         {
+            if (string.IsNullOrEmpty(projectId) || projectId == "." || projectId == "..")
+            {
+                throw new ArgumentException("projectId must not be null, empty, \".\" or \"..\".", nameof(projectId));
+            }
             ProjectId = projectId;
+            projectId = Uri.EscapeDataString(projectId);
 
+            if (string.IsNullOrEmpty(playerId) || playerId == "." || playerId == "..")
+            {
+                throw new ArgumentException("playerId must not be null, empty, \".\" or \"..\".", nameof(playerId));
+            }
             PlayerId = playerId;
+            playerId = Uri.EscapeDataString(playerId);
 
             PathAndQueryParams = $"/v1/data/projects/{projectId}/players/{playerId}/public/items";
 
@@ -1491,9 +1616,19 @@ namespace Unity.Services.CloudSave.Internal.Data
         [Preserve]
         public GetCustomItemsRequest(string projectId, string customId, List<string> keys = default(List<string>), string after = default(string))
         {
+            if (string.IsNullOrEmpty(projectId) || projectId == "." || projectId == "..")
+            {
+                throw new ArgumentException("projectId must not be null, empty, \".\" or \"..\".", nameof(projectId));
+            }
             ProjectId = projectId;
+            projectId = Uri.EscapeDataString(projectId);
 
+            if (string.IsNullOrEmpty(customId) || customId == "." || customId == "..")
+            {
+                throw new ArgumentException("customId must not be null, empty, \".\" or \"..\".", nameof(customId));
+            }
             CustomId = customId;
+            customId = Uri.EscapeDataString(customId);
 
             Keys = keys;
             After = after;
@@ -1621,9 +1756,19 @@ namespace Unity.Services.CloudSave.Internal.Data
         [Preserve]
         public GetCustomKeysRequest(string projectId, string customId, string after = default(string))
         {
+            if (string.IsNullOrEmpty(projectId) || projectId == "." || projectId == "..")
+            {
+                throw new ArgumentException("projectId must not be null, empty, \".\" or \"..\".", nameof(projectId));
+            }
             ProjectId = projectId;
+            projectId = Uri.EscapeDataString(projectId);
 
+            if (string.IsNullOrEmpty(customId) || customId == "." || customId == "..")
+            {
+                throw new ArgumentException("customId must not be null, empty, \".\" or \"..\".", nameof(customId));
+            }
             CustomId = customId;
+            customId = Uri.EscapeDataString(customId);
 
             After = after;
             PathAndQueryParams = $"/v1/data/projects/{projectId}/custom/{customId}/keys";
@@ -1749,9 +1894,19 @@ namespace Unity.Services.CloudSave.Internal.Data
         [Preserve]
         public GetItemsRequest(string projectId, string playerId, List<string> keys = default(List<string>), string after = default(string))
         {
+            if (string.IsNullOrEmpty(projectId) || projectId == "." || projectId == "..")
+            {
+                throw new ArgumentException("projectId must not be null, empty, \".\" or \"..\".", nameof(projectId));
+            }
             ProjectId = projectId;
+            projectId = Uri.EscapeDataString(projectId);
 
+            if (string.IsNullOrEmpty(playerId) || playerId == "." || playerId == "..")
+            {
+                throw new ArgumentException("playerId must not be null, empty, \".\" or \"..\".", nameof(playerId));
+            }
             PlayerId = playerId;
+            playerId = Uri.EscapeDataString(playerId);
 
             Keys = keys;
             After = after;
@@ -1879,9 +2034,19 @@ namespace Unity.Services.CloudSave.Internal.Data
         [Preserve]
         public GetKeysRequest(string projectId, string playerId, string after = default(string))
         {
+            if (string.IsNullOrEmpty(projectId) || projectId == "." || projectId == "..")
+            {
+                throw new ArgumentException("projectId must not be null, empty, \".\" or \"..\".", nameof(projectId));
+            }
             ProjectId = projectId;
+            projectId = Uri.EscapeDataString(projectId);
 
+            if (string.IsNullOrEmpty(playerId) || playerId == "." || playerId == "..")
+            {
+                throw new ArgumentException("playerId must not be null, empty, \".\" or \"..\".", nameof(playerId));
+            }
             PlayerId = playerId;
+            playerId = Uri.EscapeDataString(playerId);
 
             After = after;
             PathAndQueryParams = $"/v1/data/projects/{projectId}/players/{playerId}/keys";
@@ -2007,9 +2172,19 @@ namespace Unity.Services.CloudSave.Internal.Data
         [Preserve]
         public GetPrivateCustomItemsRequest(string projectId, string customId, List<string> keys = default(List<string>), string after = default(string))
         {
+            if (string.IsNullOrEmpty(projectId) || projectId == "." || projectId == "..")
+            {
+                throw new ArgumentException("projectId must not be null, empty, \".\" or \"..\".", nameof(projectId));
+            }
             ProjectId = projectId;
+            projectId = Uri.EscapeDataString(projectId);
 
+            if (string.IsNullOrEmpty(customId) || customId == "." || customId == "..")
+            {
+                throw new ArgumentException("customId must not be null, empty, \".\" or \"..\".", nameof(customId));
+            }
             CustomId = customId;
+            customId = Uri.EscapeDataString(customId);
 
             Keys = keys;
             After = after;
@@ -2137,9 +2312,19 @@ namespace Unity.Services.CloudSave.Internal.Data
         [Preserve]
         public GetPrivateCustomKeysRequest(string projectId, string customId, string after = default(string))
         {
+            if (string.IsNullOrEmpty(projectId) || projectId == "." || projectId == "..")
+            {
+                throw new ArgumentException("projectId must not be null, empty, \".\" or \"..\".", nameof(projectId));
+            }
             ProjectId = projectId;
+            projectId = Uri.EscapeDataString(projectId);
 
+            if (string.IsNullOrEmpty(customId) || customId == "." || customId == "..")
+            {
+                throw new ArgumentException("customId must not be null, empty, \".\" or \"..\".", nameof(customId));
+            }
             CustomId = customId;
+            customId = Uri.EscapeDataString(customId);
 
             After = after;
             PathAndQueryParams = $"/v1/data/projects/{projectId}/custom/{customId}/private/keys";
@@ -2265,9 +2450,19 @@ namespace Unity.Services.CloudSave.Internal.Data
         [Preserve]
         public GetProtectedItemsRequest(string projectId, string playerId, List<string> keys = default(List<string>), string after = default(string))
         {
+            if (string.IsNullOrEmpty(projectId) || projectId == "." || projectId == "..")
+            {
+                throw new ArgumentException("projectId must not be null, empty, \".\" or \"..\".", nameof(projectId));
+            }
             ProjectId = projectId;
+            projectId = Uri.EscapeDataString(projectId);
 
+            if (string.IsNullOrEmpty(playerId) || playerId == "." || playerId == "..")
+            {
+                throw new ArgumentException("playerId must not be null, empty, \".\" or \"..\".", nameof(playerId));
+            }
             PlayerId = playerId;
+            playerId = Uri.EscapeDataString(playerId);
 
             Keys = keys;
             After = after;
@@ -2395,9 +2590,19 @@ namespace Unity.Services.CloudSave.Internal.Data
         [Preserve]
         public GetProtectedKeysRequest(string projectId, string playerId, string after = default(string))
         {
+            if (string.IsNullOrEmpty(projectId) || projectId == "." || projectId == "..")
+            {
+                throw new ArgumentException("projectId must not be null, empty, \".\" or \"..\".", nameof(projectId));
+            }
             ProjectId = projectId;
+            projectId = Uri.EscapeDataString(projectId);
 
+            if (string.IsNullOrEmpty(playerId) || playerId == "." || playerId == "..")
+            {
+                throw new ArgumentException("playerId must not be null, empty, \".\" or \"..\".", nameof(playerId));
+            }
             PlayerId = playerId;
+            playerId = Uri.EscapeDataString(playerId);
 
             After = after;
             PathAndQueryParams = $"/v1/data/projects/{projectId}/players/{playerId}/protected/keys";
@@ -2523,9 +2728,19 @@ namespace Unity.Services.CloudSave.Internal.Data
         [Preserve]
         public GetPublicItemsRequest(string projectId, string playerId, List<string> keys = default(List<string>), string after = default(string))
         {
+            if (string.IsNullOrEmpty(projectId) || projectId == "." || projectId == "..")
+            {
+                throw new ArgumentException("projectId must not be null, empty, \".\" or \"..\".", nameof(projectId));
+            }
             ProjectId = projectId;
+            projectId = Uri.EscapeDataString(projectId);
 
+            if (string.IsNullOrEmpty(playerId) || playerId == "." || playerId == "..")
+            {
+                throw new ArgumentException("playerId must not be null, empty, \".\" or \"..\".", nameof(playerId));
+            }
             PlayerId = playerId;
+            playerId = Uri.EscapeDataString(playerId);
 
             Keys = keys;
             After = after;
@@ -2653,9 +2868,19 @@ namespace Unity.Services.CloudSave.Internal.Data
         [Preserve]
         public GetPublicKeysRequest(string projectId, string playerId, string after = default(string))
         {
+            if (string.IsNullOrEmpty(projectId) || projectId == "." || projectId == "..")
+            {
+                throw new ArgumentException("projectId must not be null, empty, \".\" or \"..\".", nameof(projectId));
+            }
             ProjectId = projectId;
+            projectId = Uri.EscapeDataString(projectId);
 
+            if (string.IsNullOrEmpty(playerId) || playerId == "." || playerId == "..")
+            {
+                throw new ArgumentException("playerId must not be null, empty, \".\" or \"..\".", nameof(playerId));
+            }
             PlayerId = playerId;
+            playerId = Uri.EscapeDataString(playerId);
 
             After = after;
             PathAndQueryParams = $"/v1/data/projects/{projectId}/players/{playerId}/public/keys";
@@ -2773,7 +2998,12 @@ namespace Unity.Services.CloudSave.Internal.Data
         [Preserve]
         public QueryDefaultCustomDataRequest(string projectId, Unity.Services.CloudSave.Internal.Models.QueryIndexBody queryIndexBody = default(Unity.Services.CloudSave.Internal.Models.QueryIndexBody))
         {
+            if (string.IsNullOrEmpty(projectId) || projectId == "." || projectId == "..")
+            {
+                throw new ArgumentException("projectId must not be null, empty, \".\" or \"..\".", nameof(projectId));
+            }
             ProjectId = projectId;
+            projectId = Uri.EscapeDataString(projectId);
 
             QueryIndexBody = queryIndexBody;
             PathAndQueryParams = $"/v1/data/projects/{projectId}/custom/query";
@@ -2887,7 +3117,12 @@ namespace Unity.Services.CloudSave.Internal.Data
         [Preserve]
         public QueryDefaultPlayerDataRequest(string projectId, Unity.Services.CloudSave.Internal.Models.QueryIndexBody queryIndexBody = default(Unity.Services.CloudSave.Internal.Models.QueryIndexBody))
         {
+            if (string.IsNullOrEmpty(projectId) || projectId == "." || projectId == "..")
+            {
+                throw new ArgumentException("projectId must not be null, empty, \".\" or \"..\".", nameof(projectId));
+            }
             ProjectId = projectId;
+            projectId = Uri.EscapeDataString(projectId);
 
             QueryIndexBody = queryIndexBody;
             PathAndQueryParams = $"/v1/data/projects/{projectId}/players/query";
@@ -3001,7 +3236,12 @@ namespace Unity.Services.CloudSave.Internal.Data
         [Preserve]
         public QueryPrivateCustomDataRequest(string projectId, Unity.Services.CloudSave.Internal.Models.QueryIndexBody queryIndexBody = default(Unity.Services.CloudSave.Internal.Models.QueryIndexBody))
         {
+            if (string.IsNullOrEmpty(projectId) || projectId == "." || projectId == "..")
+            {
+                throw new ArgumentException("projectId must not be null, empty, \".\" or \"..\".", nameof(projectId));
+            }
             ProjectId = projectId;
+            projectId = Uri.EscapeDataString(projectId);
 
             QueryIndexBody = queryIndexBody;
             PathAndQueryParams = $"/v1/data/projects/{projectId}/custom/private/query";
@@ -3115,7 +3355,12 @@ namespace Unity.Services.CloudSave.Internal.Data
         [Preserve]
         public QueryProtectedPlayerDataRequest(string projectId, Unity.Services.CloudSave.Internal.Models.QueryIndexBody queryIndexBody = default(Unity.Services.CloudSave.Internal.Models.QueryIndexBody))
         {
+            if (string.IsNullOrEmpty(projectId) || projectId == "." || projectId == "..")
+            {
+                throw new ArgumentException("projectId must not be null, empty, \".\" or \"..\".", nameof(projectId));
+            }
             ProjectId = projectId;
+            projectId = Uri.EscapeDataString(projectId);
 
             QueryIndexBody = queryIndexBody;
             PathAndQueryParams = $"/v1/data/projects/{projectId}/players/protected/query";
@@ -3229,7 +3474,12 @@ namespace Unity.Services.CloudSave.Internal.Data
         [Preserve]
         public QueryPublicPlayerDataRequest(string projectId, Unity.Services.CloudSave.Internal.Models.QueryIndexBody queryIndexBody = default(Unity.Services.CloudSave.Internal.Models.QueryIndexBody))
         {
+            if (string.IsNullOrEmpty(projectId) || projectId == "." || projectId == "..")
+            {
+                throw new ArgumentException("projectId must not be null, empty, \".\" or \"..\".", nameof(projectId));
+            }
             ProjectId = projectId;
+            projectId = Uri.EscapeDataString(projectId);
 
             QueryIndexBody = queryIndexBody;
             PathAndQueryParams = $"/v1/data/projects/{projectId}/players/public/query";
@@ -3347,9 +3597,19 @@ namespace Unity.Services.CloudSave.Internal.Data
         [Preserve]
         public SetCustomItemRequest(string projectId, string customId, Unity.Services.CloudSave.Internal.Models.SetItemBody setItemBody = default(Unity.Services.CloudSave.Internal.Models.SetItemBody))
         {
+            if (string.IsNullOrEmpty(projectId) || projectId == "." || projectId == "..")
+            {
+                throw new ArgumentException("projectId must not be null, empty, \".\" or \"..\".", nameof(projectId));
+            }
             ProjectId = projectId;
+            projectId = Uri.EscapeDataString(projectId);
 
+            if (string.IsNullOrEmpty(customId) || customId == "." || customId == "..")
+            {
+                throw new ArgumentException("customId must not be null, empty, \".\" or \"..\".", nameof(customId));
+            }
             CustomId = customId;
+            customId = Uri.EscapeDataString(customId);
 
             SetItemBody = setItemBody;
             PathAndQueryParams = $"/v1/data/projects/{projectId}/custom/{customId}/items";
@@ -3467,9 +3727,19 @@ namespace Unity.Services.CloudSave.Internal.Data
         [Preserve]
         public SetCustomItemBatchRequest(string projectId, string customId, Unity.Services.CloudSave.Internal.Models.SetItemBatchBody setItemBatchBody = default(Unity.Services.CloudSave.Internal.Models.SetItemBatchBody))
         {
+            if (string.IsNullOrEmpty(projectId) || projectId == "." || projectId == "..")
+            {
+                throw new ArgumentException("projectId must not be null, empty, \".\" or \"..\".", nameof(projectId));
+            }
             ProjectId = projectId;
+            projectId = Uri.EscapeDataString(projectId);
 
+            if (string.IsNullOrEmpty(customId) || customId == "." || customId == "..")
+            {
+                throw new ArgumentException("customId must not be null, empty, \".\" or \"..\".", nameof(customId));
+            }
             CustomId = customId;
+            customId = Uri.EscapeDataString(customId);
 
             SetItemBatchBody = setItemBatchBody;
             PathAndQueryParams = $"/v1/data/projects/{projectId}/custom/{customId}/item-batch";
@@ -3587,9 +3857,19 @@ namespace Unity.Services.CloudSave.Internal.Data
         [Preserve]
         public SetItemRequest(string projectId, string playerId, Unity.Services.CloudSave.Internal.Models.SetItemBody setItemBody = default(Unity.Services.CloudSave.Internal.Models.SetItemBody))
         {
+            if (string.IsNullOrEmpty(projectId) || projectId == "." || projectId == "..")
+            {
+                throw new ArgumentException("projectId must not be null, empty, \".\" or \"..\".", nameof(projectId));
+            }
             ProjectId = projectId;
+            projectId = Uri.EscapeDataString(projectId);
 
+            if (string.IsNullOrEmpty(playerId) || playerId == "." || playerId == "..")
+            {
+                throw new ArgumentException("playerId must not be null, empty, \".\" or \"..\".", nameof(playerId));
+            }
             PlayerId = playerId;
+            playerId = Uri.EscapeDataString(playerId);
 
             SetItemBody = setItemBody;
             PathAndQueryParams = $"/v1/data/projects/{projectId}/players/{playerId}/items";
@@ -3707,9 +3987,19 @@ namespace Unity.Services.CloudSave.Internal.Data
         [Preserve]
         public SetItemBatchRequest(string projectId, string playerId, Unity.Services.CloudSave.Internal.Models.SetItemBatchBody setItemBatchBody = default(Unity.Services.CloudSave.Internal.Models.SetItemBatchBody))
         {
+            if (string.IsNullOrEmpty(projectId) || projectId == "." || projectId == "..")
+            {
+                throw new ArgumentException("projectId must not be null, empty, \".\" or \"..\".", nameof(projectId));
+            }
             ProjectId = projectId;
+            projectId = Uri.EscapeDataString(projectId);
 
+            if (string.IsNullOrEmpty(playerId) || playerId == "." || playerId == "..")
+            {
+                throw new ArgumentException("playerId must not be null, empty, \".\" or \"..\".", nameof(playerId));
+            }
             PlayerId = playerId;
+            playerId = Uri.EscapeDataString(playerId);
 
             SetItemBatchBody = setItemBatchBody;
             PathAndQueryParams = $"/v1/data/projects/{projectId}/players/{playerId}/item-batch";
@@ -3827,9 +4117,19 @@ namespace Unity.Services.CloudSave.Internal.Data
         [Preserve]
         public SetPrivateCustomItemRequest(string projectId, string customId, Unity.Services.CloudSave.Internal.Models.SetItemBody setItemBody = default(Unity.Services.CloudSave.Internal.Models.SetItemBody))
         {
+            if (string.IsNullOrEmpty(projectId) || projectId == "." || projectId == "..")
+            {
+                throw new ArgumentException("projectId must not be null, empty, \".\" or \"..\".", nameof(projectId));
+            }
             ProjectId = projectId;
+            projectId = Uri.EscapeDataString(projectId);
 
+            if (string.IsNullOrEmpty(customId) || customId == "." || customId == "..")
+            {
+                throw new ArgumentException("customId must not be null, empty, \".\" or \"..\".", nameof(customId));
+            }
             CustomId = customId;
+            customId = Uri.EscapeDataString(customId);
 
             SetItemBody = setItemBody;
             PathAndQueryParams = $"/v1/data/projects/{projectId}/custom/{customId}/private/items";
@@ -3947,9 +4247,19 @@ namespace Unity.Services.CloudSave.Internal.Data
         [Preserve]
         public SetPrivateCustomItemBatchRequest(string projectId, string customId, Unity.Services.CloudSave.Internal.Models.SetItemBatchBody setItemBatchBody = default(Unity.Services.CloudSave.Internal.Models.SetItemBatchBody))
         {
+            if (string.IsNullOrEmpty(projectId) || projectId == "." || projectId == "..")
+            {
+                throw new ArgumentException("projectId must not be null, empty, \".\" or \"..\".", nameof(projectId));
+            }
             ProjectId = projectId;
+            projectId = Uri.EscapeDataString(projectId);
 
+            if (string.IsNullOrEmpty(customId) || customId == "." || customId == "..")
+            {
+                throw new ArgumentException("customId must not be null, empty, \".\" or \"..\".", nameof(customId));
+            }
             CustomId = customId;
+            customId = Uri.EscapeDataString(customId);
 
             SetItemBatchBody = setItemBatchBody;
             PathAndQueryParams = $"/v1/data/projects/{projectId}/custom/{customId}/private/item-batch";
@@ -4067,9 +4377,19 @@ namespace Unity.Services.CloudSave.Internal.Data
         [Preserve]
         public SetProtectedItemRequest(string projectId, string playerId, Unity.Services.CloudSave.Internal.Models.SetItemBody setItemBody = default(Unity.Services.CloudSave.Internal.Models.SetItemBody))
         {
+            if (string.IsNullOrEmpty(projectId) || projectId == "." || projectId == "..")
+            {
+                throw new ArgumentException("projectId must not be null, empty, \".\" or \"..\".", nameof(projectId));
+            }
             ProjectId = projectId;
+            projectId = Uri.EscapeDataString(projectId);
 
+            if (string.IsNullOrEmpty(playerId) || playerId == "." || playerId == "..")
+            {
+                throw new ArgumentException("playerId must not be null, empty, \".\" or \"..\".", nameof(playerId));
+            }
             PlayerId = playerId;
+            playerId = Uri.EscapeDataString(playerId);
 
             SetItemBody = setItemBody;
             PathAndQueryParams = $"/v1/data/projects/{projectId}/players/{playerId}/protected/items";
@@ -4187,9 +4507,19 @@ namespace Unity.Services.CloudSave.Internal.Data
         [Preserve]
         public SetProtectedItemBatchRequest(string projectId, string playerId, Unity.Services.CloudSave.Internal.Models.SetItemBatchBody setItemBatchBody = default(Unity.Services.CloudSave.Internal.Models.SetItemBatchBody))
         {
+            if (string.IsNullOrEmpty(projectId) || projectId == "." || projectId == "..")
+            {
+                throw new ArgumentException("projectId must not be null, empty, \".\" or \"..\".", nameof(projectId));
+            }
             ProjectId = projectId;
+            projectId = Uri.EscapeDataString(projectId);
 
+            if (string.IsNullOrEmpty(playerId) || playerId == "." || playerId == "..")
+            {
+                throw new ArgumentException("playerId must not be null, empty, \".\" or \"..\".", nameof(playerId));
+            }
             PlayerId = playerId;
+            playerId = Uri.EscapeDataString(playerId);
 
             SetItemBatchBody = setItemBatchBody;
             PathAndQueryParams = $"/v1/data/projects/{projectId}/players/{playerId}/protected/item-batch";
@@ -4307,9 +4637,19 @@ namespace Unity.Services.CloudSave.Internal.Data
         [Preserve]
         public SetPublicItemRequest(string projectId, string playerId, Unity.Services.CloudSave.Internal.Models.SetItemBody setItemBody = default(Unity.Services.CloudSave.Internal.Models.SetItemBody))
         {
+            if (string.IsNullOrEmpty(projectId) || projectId == "." || projectId == "..")
+            {
+                throw new ArgumentException("projectId must not be null, empty, \".\" or \"..\".", nameof(projectId));
+            }
             ProjectId = projectId;
+            projectId = Uri.EscapeDataString(projectId);
 
+            if (string.IsNullOrEmpty(playerId) || playerId == "." || playerId == "..")
+            {
+                throw new ArgumentException("playerId must not be null, empty, \".\" or \"..\".", nameof(playerId));
+            }
             PlayerId = playerId;
+            playerId = Uri.EscapeDataString(playerId);
 
             SetItemBody = setItemBody;
             PathAndQueryParams = $"/v1/data/projects/{projectId}/players/{playerId}/public/items";
@@ -4427,9 +4767,19 @@ namespace Unity.Services.CloudSave.Internal.Data
         [Preserve]
         public SetPublicItemBatchRequest(string projectId, string playerId, Unity.Services.CloudSave.Internal.Models.SetItemBatchBody setItemBatchBody = default(Unity.Services.CloudSave.Internal.Models.SetItemBatchBody))
         {
+            if (string.IsNullOrEmpty(projectId) || projectId == "." || projectId == "..")
+            {
+                throw new ArgumentException("projectId must not be null, empty, \".\" or \"..\".", nameof(projectId));
+            }
             ProjectId = projectId;
+            projectId = Uri.EscapeDataString(projectId);
 
+            if (string.IsNullOrEmpty(playerId) || playerId == "." || playerId == "..")
+            {
+                throw new ArgumentException("playerId must not be null, empty, \".\" or \"..\".", nameof(playerId));
+            }
             PlayerId = playerId;
+            playerId = Uri.EscapeDataString(playerId);
 
             SetItemBatchBody = setItemBatchBody;
             PathAndQueryParams = $"/v1/data/projects/{projectId}/players/{playerId}/public/item-batch";

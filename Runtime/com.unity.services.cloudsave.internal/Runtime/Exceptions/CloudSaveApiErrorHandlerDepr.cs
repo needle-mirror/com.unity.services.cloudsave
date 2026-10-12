@@ -68,6 +68,13 @@ namespace Unity.Services.CloudSave.Internal
 
         public CloudSaveException HandleException(Exception exception)
         {
+            if (CloudSaveValidationException.IsRejectedRequestArgument(exception))
+            {
+                var validationException = CloudSaveValidationException.FromRejectedRequestArgument((ArgumentException)exception);
+                PerformTemporaryErrorLogWorkaround("CloudSaveValidationException", validationException.Message);
+                return validationException;
+            }
+
             const string message = "An unknown error occurred in the Cloud Save SDK.";
 
             PerformTemporaryErrorLogWorkaround("CloudSaveException", message);
